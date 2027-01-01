@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
         val actions = PhoneActions(
             openSettings = ::openNotificationAccessSettings,
             refresh = ::refreshState,
+            installOnWatch = { openPlayStoreOnWatch(this) },
             togglePlayback = { dispatch(MediaCommand.TOGGLE) },
             skipPrevious = { dispatch(MediaCommand.PREVIOUS) },
             skipNext = { dispatch(MediaCommand.NEXT) },

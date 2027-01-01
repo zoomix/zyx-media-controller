@@ -67,6 +67,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.media:media:1.8.0")
+    implementation("androidx.wear:wear-remote-interactions:1.2.0")
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")

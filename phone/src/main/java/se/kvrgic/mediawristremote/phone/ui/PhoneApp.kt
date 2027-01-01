@@ -35,6 +35,7 @@ private enum class PhoneScreen(val menuTitle: String) {
 data class PhoneActions(
     val openSettings: () -> Unit,
     val refresh: () -> Unit,
+    val installOnWatch: () -> Unit,
     val togglePlayback: () -> Unit,
     val skipPrevious: () -> Unit,
     val skipNext: () -> Unit,
@@ -86,6 +87,13 @@ fun PhoneApp(uiState: PhonePlayerUiState, actions: PhoneActions) {
                             onClick = {
                                 menuExpanded = false
                                 actions.refresh()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Install on watch") },
+                            onClick = {
+                                menuExpanded = false
+                                actions.installOnWatch()
                             },
                         )
                         DropdownMenuItem(
