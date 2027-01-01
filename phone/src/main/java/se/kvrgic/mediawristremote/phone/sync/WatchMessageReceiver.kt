@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.sync
 
 import android.content.ComponentName
 import android.media.session.MediaController
@@ -6,6 +6,11 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
+import se.kvrgic.mediawristremote.phone.media.MediaCommandDispatcher
+import se.kvrgic.mediawristremote.phone.media.MediaControllerRegistry
+import se.kvrgic.mediawristremote.phone.media.NotificationAccess
+import se.kvrgic.mediawristremote.phone.media.PhoneControlPreferences
+import se.kvrgic.mediawristremote.phone.media.visibleOnWatch
 
 class WatchMessageReceiver : WearableListenerService() {
     override fun onMessageReceived(messageEvent: MessageEvent) {

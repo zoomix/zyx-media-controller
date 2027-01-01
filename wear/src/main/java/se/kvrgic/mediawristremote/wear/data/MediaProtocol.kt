@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.wear
+package se.kvrgic.mediawristremote.wear.data
 
 import org.json.JSONArray
 import org.json.JSONObject

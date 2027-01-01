@@ -1,4 +1,5 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.media
+
 
 object CommandDiagnostics {
     @Volatile

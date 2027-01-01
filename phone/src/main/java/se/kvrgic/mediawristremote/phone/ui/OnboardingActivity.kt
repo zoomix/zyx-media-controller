@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.ui
 
 import android.content.ComponentName
 import android.content.Context
@@ -20,8 +20,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -75,10 +75,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -87,8 +87,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
-import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlinx.coroutines.launch
+import se.kvrgic.mediawristremote.phone.media.ActiveSessionInfo
+import se.kvrgic.mediawristremote.phone.media.CommandDiagnostics
+import se.kvrgic.mediawristremote.phone.media.MediaCommandDispatcher
+import se.kvrgic.mediawristremote.phone.media.MediaControllerRegistry
+import se.kvrgic.mediawristremote.phone.media.NotificationAccess
+import se.kvrgic.mediawristremote.phone.media.NotificationActionRegistry
+import se.kvrgic.mediawristremote.phone.media.PhoneControlPreferences
+import se.kvrgic.mediawristremote.phone.media.PlayedApp
+import se.kvrgic.mediawristremote.phone.media.SkipButtonMode
+import se.kvrgic.mediawristremote.phone.media.artworkBitmap
+import se.kvrgic.mediawristremote.phone.sync.MediaCommand
+import se.kvrgic.mediawristremote.phone.sync.MediaConnectionStatus
+import se.kvrgic.mediawristremote.phone.sync.MediaSessionListenerService
+import se.kvrgic.mediawristremote.phone.sync.MediaStatePayload
+import se.kvrgic.mediawristremote.phone.sync.MediaStatePublisher
 
 private enum class PhoneScreen { HOME, APP_CONTROLS, DIAGNOSTICS }
 

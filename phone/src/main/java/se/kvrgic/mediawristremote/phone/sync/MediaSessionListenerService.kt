@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.sync
 
 import android.content.ComponentName
 import android.content.Context
@@ -10,9 +10,16 @@ import android.media.session.PlaybackState
 import android.os.Handler
 import android.os.Looper
 import android.service.notification.NotificationListenerService
-import java.util.concurrent.Executors
 import android.service.notification.StatusBarNotification
 import android.util.Log
+import java.util.concurrent.Executors
+import se.kvrgic.mediawristremote.phone.media.MediaControllerRegistry
+import se.kvrgic.mediawristremote.phone.media.NotificationAccess
+import se.kvrgic.mediawristremote.phone.media.NotificationActionRegistry
+import se.kvrgic.mediawristremote.phone.media.PhoneControlPreferences
+import se.kvrgic.mediawristremote.phone.media.artworkBitmap
+import se.kvrgic.mediawristremote.phone.media.artworkCacheKey
+import se.kvrgic.mediawristremote.phone.media.visibleOnWatch
 
 class MediaSessionListenerService : NotificationListenerService() {
     private val mainHandler = Handler(Looper.getMainLooper())

@@ -1,12 +1,13 @@
-package se.kvrgic.mediawristremote.wear
+package se.kvrgic.mediawristremote.wear.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.wear.compose.material.MaterialTheme
+import se.kvrgic.mediawristremote.wear.data.MediaControlViewModel
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MediaControlViewModel by viewModels()

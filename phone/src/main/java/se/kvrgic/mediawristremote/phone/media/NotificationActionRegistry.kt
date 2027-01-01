@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.media
 
 import android.app.Notification
 import android.app.PendingIntent

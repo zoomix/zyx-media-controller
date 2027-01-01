@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.wear
+package se.kvrgic.mediawristremote.wear.data
 
 import android.app.Application
 import android.graphics.Bitmap
@@ -12,11 +12,11 @@ import com.google.android.gms.wearable.Asset
 import com.google.android.gms.wearable.Wearable
 import kotlin.text.Charsets
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class PlayerUiState(
     val title: String = "",

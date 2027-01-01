@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.sync
 
 import org.json.JSONArray
 import org.json.JSONObject

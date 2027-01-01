@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.phone
+package se.kvrgic.mediawristremote.phone.media
 
 import android.content.Context
 import android.media.session.MediaController
@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
+import se.kvrgic.mediawristremote.phone.sync.MediaCommand
 
 object MediaCommandDispatcher {
     private const val FALLBACK_DELAY_MS = 300L

@@ -15,7 +15,7 @@
             android:required="true" />
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:enableOnBackInvokedCallback="false">
             <intent-filter>

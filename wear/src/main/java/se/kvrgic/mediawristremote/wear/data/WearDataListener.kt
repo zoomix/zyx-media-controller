@@ -1,4 +1,4 @@
-package se.kvrgic.mediawristremote.wear
+package se.kvrgic.mediawristremote.wear.data
 
 import android.content.Context
 import com.google.android.gms.wearable.Asset
