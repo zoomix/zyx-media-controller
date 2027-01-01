@@ -167,6 +167,7 @@ class MainActivity : ComponentActivity() {
             isPlaying = playback?.state == PlaybackState.STATE_PLAYING,
             duration = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L,
             position = playback?.position ?: 0L,
+            hiddenOnWatch = controller.packageName in PhoneControlPreferences.hiddenOnWatchPackages(this),
             skipButtonMode = PhoneControlPreferences.skipButtonMode(this, controller.packageName),
             artwork = artworkByKey.getOrPut(artworkKey(controller)) { metadata.artworkBitmap(this) },
             appIcon = appIconFor(controller.packageName),

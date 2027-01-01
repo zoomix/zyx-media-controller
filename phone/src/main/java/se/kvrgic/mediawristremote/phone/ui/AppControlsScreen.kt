@@ -76,6 +76,34 @@ private fun PerAppControlsCard(
 }
 
 @Composable
+fun AppSettings(
+    app: PlayedApp,
+    onSetSkipButtonMode: (String?, SkipButtonMode) -> Unit,
+    onSetHiddenOnWatch: (String, Boolean) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Show on watch", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            Switch(
+                checked = !app.hiddenOnWatch,
+                onCheckedChange = { show -> onSetHiddenOnWatch(app.packageName, !show) },
+            )
+        }
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            SkipButtonMode.entries.forEachIndexed { index, mode ->
+                SegmentedButton(
+                    selected = app.skipButtonMode == mode,
+                    onClick = { onSetSkipButtonMode(app.packageName, mode) },
+                    shape = SegmentedButtonDefaults.itemShape(index, SkipButtonMode.entries.size),
+                ) {
+                    Text(mode.shortTitle)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun AppControlRow(
     app: PlayedApp,
     isCurrent: Boolean,
@@ -105,24 +133,7 @@ private fun AppControlRow(
                 }
                 if (isCurrent) Text("Now", style = MaterialTheme.typography.labelLarge)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Show on watch", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                Switch(
-                    checked = !app.hiddenOnWatch,
-                    onCheckedChange = { show -> onSetHiddenOnWatch(app.packageName, !show) },
-                )
-            }
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                SkipButtonMode.entries.forEachIndexed { index, mode ->
-                    SegmentedButton(
-                        selected = app.skipButtonMode == mode,
-                        onClick = { onSetSkipButtonMode(app.packageName, mode) },
-                        shape = SegmentedButtonDefaults.itemShape(index, SkipButtonMode.entries.size),
-                    ) {
-                        Text(mode.shortTitle)
-                    }
-                }
-            }
+            AppSettings(app, onSetSkipButtonMode, onSetHiddenOnWatch)
         }
     }
 }

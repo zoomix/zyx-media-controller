@@ -15,6 +15,7 @@ data class SessionUi(
     val artist: String,
     val stateLabel: String,
     val isPlaying: Boolean,
+    val hiddenOnWatch: Boolean,
     val duration: Long,
     val position: Long,
     val skipButtonMode: SkipButtonMode,
