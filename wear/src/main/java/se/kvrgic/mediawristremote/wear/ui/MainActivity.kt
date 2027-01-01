@@ -6,16 +6,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.wear.compose.material.MaterialTheme
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import se.kvrgic.mediawristremote.wear.data.MediaControlViewModel
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MediaControlViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            MediaWristRemoteTheme {
                 val uiState by viewModel.uiState.collectAsState()
                 PlayerScreen(
                     uiState = uiState,
@@ -24,9 +25,6 @@ class MainActivity : ComponentActivity() {
                     onSkipPrevious = viewModel::skipPrevious,
                     onSkipNext = viewModel::skipNext,
                     onSelectSessionAt = viewModel::selectSessionAt,
-                    canTogglePlayback = viewModel.canTogglePlayback(),
-                    canSkipPrevious = viewModel.canSkipPrevious(),
-                    canSkipNext = viewModel.canSkipNext(),
                 )
             }
         }

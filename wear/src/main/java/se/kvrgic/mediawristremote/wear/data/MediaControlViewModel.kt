@@ -86,14 +86,6 @@ class MediaControlViewModel(application: Application) : AndroidViewModel(applica
         sendCommand(MediaCommand.PREVIOUS)
     }
 
-    fun selectNextSession() {
-        sendCommand(MediaCommand.SELECT_NEXT_SESSION)
-    }
-
-    fun selectPreviousSession() {
-        sendCommand(MediaCommand.SELECT_PREVIOUS_SESSION)
-    }
-
     fun selectSessionAt(indexOneBased: Int) {
         if (indexOneBased <= 0) return
         val payload = "${SELECT_SESSION_INDEX_PREFIX}$indexOneBased".toByteArray(Charsets.UTF_8)
@@ -218,20 +210,5 @@ class MediaControlViewModel(application: Application) : AndroidViewModel(applica
     override fun onCleared() {
         wearDataListener.stop()
         super.onCleared()
-    }
-
-    fun canSkipPrevious(): Boolean = hasReadySession()
-
-    fun canSkipNext(): Boolean = hasReadySession()
-
-    fun canTogglePlayback(): Boolean = hasReadySession()
-
-    fun canSwitchSessions(): Boolean = hasReadySession() && _uiState.value.sessionCount > 1
-
-    private fun hasReadySession(): Boolean {
-        val state = _uiState.value
-        return state.isPhoneReachable &&
-            state.hasLoadedState &&
-            state.connectionStatus == MediaConnectionStatus.READY
     }
 }
