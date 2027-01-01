@@ -212,7 +212,7 @@ private fun PermissionCard(onOpenSettings: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Notification access needed", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("Enable Notification Access so the phone can see media sessions and route watch controls.")
+            Text("To see what is playing, Media Wrist Remote needs Notification Access. It reads titles, artists, cover art, app names and the buttons in playback notifications, also in the background, and sends what is playing to your paired watch. Nothing is sent to the developer.")
             Button(onClick = onOpenSettings) { Text("Open Notification Access") }
         }
     }

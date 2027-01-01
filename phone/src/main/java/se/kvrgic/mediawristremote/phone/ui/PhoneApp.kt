@@ -20,8 +20,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextOverflow
 import se.kvrgic.mediawristremote.phone.media.SkipButtonMode
+
+private const val PRIVACY_POLICY_URL = "https://github.com/zoomix/zyx-media-controller/blob/main/docs/privacy.md"
 
 private enum class PhoneScreen(val menuTitle: String) {
     HOME("Now playing"),
@@ -45,6 +48,7 @@ data class PhoneActions(
 fun PhoneApp(uiState: PhonePlayerUiState, actions: PhoneActions) {
     var currentScreen by rememberSaveable { mutableStateOf(PhoneScreen.HOME) }
     var menuExpanded by rememberSaveable { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
 
     BackHandler(enabled = currentScreen != PhoneScreen.HOME) { currentScreen = PhoneScreen.HOME }
 
@@ -82,6 +86,13 @@ fun PhoneApp(uiState: PhonePlayerUiState, actions: PhoneActions) {
                             onClick = {
                                 menuExpanded = false
                                 actions.refresh()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Privacy policy") },
+                            onClick = {
+                                menuExpanded = false
+                                uriHandler.openUri(PRIVACY_POLICY_URL)
                             },
                         )
                     }
