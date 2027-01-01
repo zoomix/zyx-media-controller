@@ -14,8 +14,8 @@ android {
         minSdk = 30
         targetSdk = 36
         // Phone and watch share the application id, so their version codes must never collide.
-        versionCode = 2000
-        versionName = "1.0.0"
+        versionCode = 2001
+        versionName = "1.0.1"
     }
 
     signingConfigs {
