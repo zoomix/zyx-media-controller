@@ -13,13 +13,29 @@ android {
         applicationId = "se.kvrgic.mediawristremote"
         minSdk = 30
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        // Phone and watch share the application id, so their version codes must never collide.
+        versionCode = 2000
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        // The key and its passwords stay out of the repository, in ~/.gradle/gradle.properties.
+        val storePath = providers.gradleProperty("wristremote.storeFile").orNull
+        if (storePath != null) {
+            create("upload") {
+                storeFile = file(storePath)
+                storePassword = providers.gradleProperty("wristremote.storePassword").get()
+                keyAlias = providers.gradleProperty("wristremote.keyAlias").get()
+                keyPassword = providers.gradleProperty("wristremote.keyPassword").get()
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
